@@ -500,13 +500,13 @@ func (h *HTTPProvider) SetMixVars(mixVars []string) {
 	h.mixVars = mixVars
 }
 
-// IsAvailable to check if this provider is sitll working well
+// IsAvailable to check if this provider is still working well
 func (h *HTTPProvider) IsAvailable() bool {
 	//TODO Provider 是否可用
 	return true
 }
 
-// SetService to set services to this provider that wich can handle
+// SetService to set services that this provider can handle
 func (h *HTTPProvider) SetService(s interface{}) {
 }
 

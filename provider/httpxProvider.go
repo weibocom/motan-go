@@ -124,7 +124,7 @@ func (h *HTTPXProvider) SetSerialization(s motan.Serialization) {}
 // SetProxy for HTTPXProvider
 func (h *HTTPXProvider) SetProxy(proxy bool) {}
 
-// SetContext use to set globle config to HTTPXProvider
+// SetContext is used to set global config to HTTPXProvider
 func (h *HTTPXProvider) SetContext(context *motan.Context) {
 	h.gctx = context
 }
@@ -241,13 +241,13 @@ func (h *HTTPXProvider) SetMixVars(mixVars []string) {
 	h.mixVars = mixVars
 }
 
-// IsAvailable to check if this provider is sitll working well
+// IsAvailable to check if this provider is still working well
 func (h *HTTPXProvider) IsAvailable() bool {
 	//TODO Provider 是否可用
 	return true
 }
 
-// SetService to set services to this provider that wich can handle
+// SetService to set services that this provider can handle
 func (h *HTTPXProvider) SetService(s interface{}) {
 }
 
