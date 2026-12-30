@@ -80,7 +80,7 @@ func (g *GrpcPbSerialization) DeSerialize(b []byte, v interface{}) (interface{},
 	return nil, ErrNotMessageParam
 }
 
-// PbSerialization can serialize & deserialize multi message of pb, primtive type such as int32, bool etc.
+// PbSerialization can serialize & deserialize multi message of pb, primitive type such as int32, bool etc.
 type PbSerialization struct{}
 
 func (p *PbSerialization) GetSerialNum() int {

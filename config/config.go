@@ -106,7 +106,7 @@ func (c *Config) Int(key string) (int, error) {
 }
 
 // DefaultInt returns the integer value for a given key.
-// if err != nil return defaltval
+// if err != nil return defaultval
 func (c *Config) DefaultInt(key string, defaultval int) int {
 	v, err := c.Int(key)
 	if err != nil {
@@ -122,7 +122,7 @@ func (c *Config) Int64(key string) (int64, error) {
 	} else if vv, ok := v.(int64); ok {
 		return vv, nil
 	}
-	return 0, errors.New("not bool value")
+	return 0, errors.New("not int64 value")
 }
 
 // String returns the string value for a given key.
@@ -178,7 +178,7 @@ func (c *Config) getData(key string) (interface{}, error) {
 	return nil, fmt.Errorf("not exist key %q", key)
 }
 
-// ReplacePlaceHolder will replace all palceholders like '${key}', replace 'key' to 'value' according to the properties map.
+// ReplacePlaceHolder will replace all placeholders like '${key}', replace 'key' to 'value' according to the properties map.
 func (c *Config) ReplacePlaceHolder(placeHolders map[string]interface{}) {
 	if len(placeHolders) > 0 {
 		c.placeHolders = placeHolders
@@ -187,7 +187,7 @@ func (c *Config) ReplacePlaceHolder(placeHolders map[string]interface{}) {
 	}
 }
 
-// one key must be single palceholder! the key will be replaced entirely.
+// one key must be single placeholder! the key will be replaced entirely.
 func (c *Config) replace(configs *map[interface{}]interface{}) {
 	for k, v := range *configs {
 		if sv, ok := v.(string); ok {
