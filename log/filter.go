@@ -91,7 +91,7 @@ func callAsyncFilter(filterName string, filter AsyncFilter, item *FilterItem) {
 	}
 }
 
-func doAsyncFilters(level LogLevel, entrypoint Entrypoint, format string, fields ...interface{}) {
+func doAsyncFilters(level LogLevel, entrypoint Entrypoint, format string, fields []interface{}) {
 	if len(asyncFilters) == 0 {
 		return
 	}

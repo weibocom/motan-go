@@ -94,7 +94,7 @@ func LogInit(logger Logger) {
 }
 
 func Infoln(args ...interface{}) {
-	doAsyncFilters(InfoLevel, EntrypointInfoln, "", args...)
+	doAsyncFilters(InfoLevel, EntrypointInfoln, "", args)
 	if loggerInstance != nil {
 		loggerInstance.Infoln(args...)
 	} else {
@@ -103,7 +103,7 @@ func Infoln(args ...interface{}) {
 }
 
 func Infof(format string, args ...interface{}) {
-	doAsyncFilters(InfoLevel, EntrypointInfof, format, args...)
+	doAsyncFilters(InfoLevel, EntrypointInfof, format, args)
 	if loggerInstance != nil {
 		loggerInstance.Infof(format, args...)
 	} else {
@@ -112,7 +112,7 @@ func Infof(format string, args ...interface{}) {
 }
 
 func Warningln(args ...interface{}) {
-	doAsyncFilters(WarnLevel, EntrypointWarningln, "", args...)
+	doAsyncFilters(WarnLevel, EntrypointWarningln, "", args)
 	if loggerInstance != nil {
 		loggerInstance.Warningln(args...)
 	} else {
@@ -121,7 +121,7 @@ func Warningln(args ...interface{}) {
 }
 
 func Warningf(format string, args ...interface{}) {
-	doAsyncFilters(WarnLevel, EntrypointWarningf, format, args...)
+	doAsyncFilters(WarnLevel, EntrypointWarningf, format, args)
 	if loggerInstance != nil {
 		loggerInstance.Warningf(format, args...)
 	} else {
@@ -130,7 +130,7 @@ func Warningf(format string, args ...interface{}) {
 }
 
 func Errorln(args ...interface{}) {
-	doAsyncFilters(ErrorLevel, EntrypointErrorln, "", args...)
+	doAsyncFilters(ErrorLevel, EntrypointErrorln, "", args)
 	if loggerInstance != nil {
 		loggerInstance.Errorln(args...)
 	} else {
@@ -139,7 +139,7 @@ func Errorln(args ...interface{}) {
 }
 
 func Errorf(format string, args ...interface{}) {
-	doAsyncFilters(ErrorLevel, EntrypointErrorf, format, args...)
+	doAsyncFilters(ErrorLevel, EntrypointErrorf, format, args)
 	if loggerInstance != nil {
 		loggerInstance.Errorf(format, args...)
 	} else {
@@ -148,7 +148,7 @@ func Errorf(format string, args ...interface{}) {
 }
 
 func Fatalln(args ...interface{}) {
-	doAsyncFilters(FatalLevel, EntrypointFatalln, "", args...)
+	doAsyncFilters(FatalLevel, EntrypointFatalln, "", args)
 	if loggerInstance != nil {
 		loggerInstance.Fatalln(args...)
 	} else {
@@ -157,7 +157,7 @@ func Fatalln(args ...interface{}) {
 }
 
 func Fatalf(format string, args ...interface{}) {
-	doAsyncFilters(FatalLevel, EntrypointFatalf, format, args...)
+	doAsyncFilters(FatalLevel, EntrypointFatalf, format, args)
 	if loggerInstance != nil {
 		loggerInstance.Fatalf(format, args...)
 	} else {
@@ -166,14 +166,14 @@ func Fatalf(format string, args ...interface{}) {
 }
 
 func AccessLog(logType *AccessLogEntity) {
-	doAsyncFilters(InfoLevel, EntrypointAccessLog, "", logType)
+	doAsyncFilters(InfoLevel, EntrypointAccessLog, "", []interface{}{logType})
 	if loggerInstance != nil {
 		loggerInstance.AccessLog(logType)
 	}
 }
 
 func MetricsLog(msg string) {
-	doAsyncFilters(InfoLevel, EntrypointMetricsLog, "", msg)
+	doAsyncFilters(InfoLevel, EntrypointMetricsLog, "", []interface{}{msg})
 	if loggerInstance != nil {
 		loggerInstance.MetricsLog(msg)
 	}

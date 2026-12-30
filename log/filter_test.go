@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	assert2 "github.com/stretchr/testify/assert"
 	"testing"
+	"time"
 )
 
 var (
@@ -19,10 +20,31 @@ func Test_AsyncFilter(t *testing.T) {
 	AddAsyncFilter("test1", f1)
 	assert.Equal(1, len(asyncFilters))
 
-	doAsyncFilters(InfoLevel, EntrypointInfof, "", "3123")
-	doAsyncFilters(InfoLevel, EntrypointInfof, "", "3123")
-	doAsyncFilters(InfoLevel, EntrypointInfof, "", "3123")
-	doAsyncFilters(InfoLevel, EntrypointInfof, "", "3123")
+	for _, testCase := range []struct {
+		entrypoint Entrypoint
+		format     string
+		fields     []interface{}
+		content    string
+	}{
+		{EntrypointInfoln, "", []interface{}{"progress 100% ", 42}, "progress 100% 42"},
+		{EntrypointInfof, "%s %d", []interface{}{"value", 42}, "value 42"},
+		{EntrypointMetricsLog, "", []interface{}{"requests 100%"}, "requests 100%"},
+	} {
+		doAsyncFilters(InfoLevel, testCase.entrypoint, testCase.format, testCase.fields)
+		select {
+		case item := <-asyncLogChanTest:
+			assert.Equal(InfoLevel, item.Level)
+			assert.Equal(testCase.entrypoint, item.Entrypoint)
+			assert.Equal(testCase.content, item.Content)
+		case <-time.After(time.Second):
+			t.Fatal("timed out waiting for async filter item")
+		}
+	}
+
+	doAsyncFilters(InfoLevel, EntrypointInfof, "", []interface{}{"3123"})
+	doAsyncFilters(InfoLevel, EntrypointInfof, "", []interface{}{"3123"})
+	doAsyncFilters(InfoLevel, EntrypointInfof, "", []interface{}{"3123"})
+	doAsyncFilters(InfoLevel, EntrypointInfof, "", []interface{}{"3123"})
 	assert.True(true, len(asyncLogChanTest)+len(asyncFilterItemChan) >= 4)
 
 	f2 := &testAsyncFilter{
@@ -30,7 +52,7 @@ func Test_AsyncFilter(t *testing.T) {
 	}
 	AddAsyncFilter("test2", f2)
 	assert.Equal(2, len(asyncFilters))
-	doAsyncFilters(InfoLevel, EntrypointInfof, "", "3123")
+	doAsyncFilters(InfoLevel, EntrypointInfof, "", []interface{}{"3123"})
 	assert.True(true, len(asyncLogChanTest)+len(asyncFilterItemChan) > 5)
 
 	f3 := &testAsyncFilter{
@@ -38,7 +60,7 @@ func Test_AsyncFilter(t *testing.T) {
 	}
 	AddAsyncFilter("test3", f3)
 	assert.Equal(3, len(asyncFilters))
-	doAsyncFilters(InfoLevel, EntrypointInfof, "", "3123")
+	doAsyncFilters(InfoLevel, EntrypointInfof, "", []interface{}{"3123"})
 	assert.True(true, len(asyncLogChanTest)+len(asyncFilterItemChan) > 6)
 
 	accessEntry := &AccessLogEntity{
